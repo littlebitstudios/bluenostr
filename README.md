@@ -2,7 +2,7 @@
 
 A Bluesky to Nostr bridge in Python.
 
-Posts AND images work now; the images get rebroadcasted to a Blossom server :D
+Posts, images, and videos are supported. Images and videos are re-hosted to a Blossom server; Bluesky playback links are used as a fallback if video re-hosting fails.
 
 ## Usage
 

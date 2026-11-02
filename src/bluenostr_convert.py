@@ -88,6 +88,7 @@ def fetch_bsky_post(actor: str, rkey: str) -> dict:
     record = post_view["record"]  # the raw ATProto record
     record["__did__"] = did  # stash DID for image URL construction
     record["__rkey__"] = rkey
+    record["__embed_view__"] = post_view.get("embed", {})
     return record
 
 
