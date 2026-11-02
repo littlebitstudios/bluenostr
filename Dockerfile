@@ -7,5 +7,6 @@ COPY . .
 RUN pip install --no-cache-dir .
 
 ENV BLUENOSTR_USE_ENV=1
+ENV PYTHONUNBUFFERED=1
 
 CMD ["bluenostr"]
