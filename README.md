@@ -10,11 +10,13 @@ For local usage, create a file on your machine at `[HOME FOLDER]/.littlebitstudi
 
 A Docker image is also available, with an example Compose file at example-compose.yml. No separate config is needed; the configuration is done with environment variables in the Compose file.
 
+By default a reply will be added to the thread of the Nostr post that links back to Bluesky; if you don't want this set `no-ref` to true in the YAML or `BLUESKY_NO_REF=true` in environment variables.
+
 ## BlueNostr Convert
 
 A second command-line tool is available within the `bluenostr` pip package and Docker image called `bluenostr-convert`.
 
-It takes a Bluesky post URL (`bsky.app/profile/[actor]/post/[rkey]`) as an argument, and runs the same conversion steps as the main BlueNostr real-time crosspost tool. It also uses the same configuration options.
+It takes a Bluesky post URL containing `/profile/[actor]/post/[rkey]` as an argument. Links from `bsky.app` and other domains are supported as long as they contain the actor handle or DID and record key in that path. The converter runs the same conversion steps as the main BlueNostr real-time crosspost tool and uses the same configuration options.
 
 You can run this by:
 - Installing `bluenostr` using pip or pipx. You'll need to use the `~/.littlebitstudios/bluenostr/config.yaml` file to add your key, relays, and a Blossom server to upload media to. Run with `bluenostr-convert (bluesky post url)`
