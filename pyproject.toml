@@ -9,3 +9,7 @@ dependencies = ["nostr", "websockets", "pyyaml", "requests"]
 [project.scripts]
 bluenostr = "bluenostr:main"
 bluenostr-convert = "bluenostr_convert:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["bluenostr", "bluenostr_convert", "bluenostr_common"]
