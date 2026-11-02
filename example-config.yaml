@@ -4,3 +4,4 @@ nostr-relays: # all relays given must have write capability; your nostr client w
   - wss://relay.primal.net # you must include wss://, if no relays are given relay.primal.net will be used, it's a popular read/write relay
 bsky-stream-endpoint: wss://jetstream1.us-east.fire.hose.cam/subscribe # you must include the wss:// and /subscribe, jetstream1.us-east.fire.hose.cam will be used if none is given
 blossom-server: https://blossom.primal.net # you must include the https; blossom.primal.net will be used if none is given
+no-ref: false # set to true to skip the reply linking back to the original Bluesky post
