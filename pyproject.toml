@@ -6,7 +6,6 @@ readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "pynostr",
-    "coincurve<20",
     "websockets",
     "pyyaml",
     "requests",
