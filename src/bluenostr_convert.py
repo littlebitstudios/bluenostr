@@ -17,8 +17,8 @@ import datetime
 from urllib.parse import unquote, urlsplit
 
 import requests
-from nostr.event import Event, EventKind
-from nostr.key import PrivateKey
+from pynostr.event import Event, EventKind
+from pynostr.key import PrivateKey
 from bluenostr_common import (
     CONFIG_FILE,
     build_nostr_content,
@@ -170,12 +170,12 @@ def main() -> None:
 
     # --- Build main event ----------------------------------------------------
     main_event = Event(
-        public_key=nostr_account.public_key.hex(),
+        pubkey=nostr_account.public_key.hex(),
         content=content,
         created_at=int(created_time.timestamp()),
         kind=EventKind.TEXT_NOTE,
     )
-    nostr_account.sign_event(main_event)
+    main_event.sign(nostr_account.hex())
 
     if args.dry_run:
         print("Dry-run mode — main event JSON (not published):")

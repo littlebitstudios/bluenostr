@@ -1,4 +1,4 @@
-nostr
+pynostr
 pyyaml
 requests
 websockets

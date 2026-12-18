@@ -1,6 +1,6 @@
 from websockets.sync.client import connect
-from nostr.event import Event, EventKind
-from nostr.key import PrivateKey
+from pynostr.event import Event, EventKind
+from pynostr.key import PrivateKey
 import requests
 import json
 import time
@@ -94,12 +94,12 @@ def main():
                 # 5. Send to Nostr
                 if content:
                     event = Event(
-                        public_key=nostr_account.public_key.hex(),
+                        pubkey=nostr_account.public_key.hex(),
                         content=content,
                         created_at=int(time.time()),
-                        kind=EventKind.TEXT_NOTE
+                        kind=EventKind.TEXT_NOTE,
                     )
-                    nostr_account.sign_event(event)
+                    event.sign(nostr_account.hex())
                     publish_to_nostr(event, nostr_relays)
                     print(f"Published to Nostr: {content[:30]}...")
                     

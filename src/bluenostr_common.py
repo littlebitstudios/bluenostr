@@ -7,8 +7,8 @@ from urllib.parse import quote, unquote
 
 import requests
 import yaml
-from nostr.event import Event, EventKind
-from nostr.key import PrivateKey
+from pynostr.event import Event, EventKind
+from pynostr.key import PrivateKey
 from websockets.sync.client import connect
 
 
@@ -46,7 +46,7 @@ def upload_media_to_blossom(
 ) -> str | None:
     file_hash = hashlib.sha256(media_data).hexdigest()
     auth_event = Event(
-        public_key=nostr_account.public_key.hex(),
+        pubkey=nostr_account.public_key.hex(),
         content="Upload media",
         created_at=int(time.time()),
         kind=24242,
@@ -56,7 +56,7 @@ def upload_media_to_blossom(
             ["expiration", str(int(time.time()) + 60)],
         ],
     )
-    nostr_account.sign_event(auth_event)
+    auth_event.sign(nostr_account.hex())
 
     auth_header = (
         "Nostr "
@@ -64,12 +64,12 @@ def upload_media_to_blossom(
             json.dumps(
                 {
                     "id": auth_event.id,
-                    "pubkey": auth_event.public_key,
+                    "pubkey": auth_event.pubkey,
                     "created_at": auth_event.created_at,
                     "kind": auth_event.kind,
                     "tags": auth_event.tags,
                     "content": auth_event.content,
-                    "sig": auth_event.signature,
+                    "sig": auth_event.sig,
                 }
             ).encode()
         ).decode()
@@ -209,17 +209,17 @@ def create_reply_event(
     created_at: int,
 ) -> Event:
     reply_event = Event(
-        public_key=nostr_account.public_key.hex(),
+        pubkey=nostr_account.public_key.hex(),
         content=content,
         created_at=created_at,
         kind=EventKind.TEXT_NOTE,
         tags=[
             ["e", parent_event.id, "", "root"],
             ["e", parent_event.id, "", "reply"],
-            ["p", parent_event.public_key],
+            ["p", parent_event.pubkey],
         ],
     )
-    nostr_account.sign_event(reply_event)
+    reply_event.sign(nostr_account.hex())
     return reply_event
 
 
